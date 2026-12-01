@@ -6,6 +6,32 @@ void wypiszDzialanie(int liczba_1, int liczba_2, char operacja) {
     cout << liczba_1 << " " << operacja << " " << liczba_2 << " = " << endl;
 }
 
+// Funkcja do obliczania wyniku na podsatwei podanego znaku
+int obliczWynik(int liczba_1, int liczba_2, char operacja) {
+    int wynik = 0;
+    if (operacja == '+') {
+        wynik = liczba_1 + liczba_2;
+    }
+    else if (operacja == '-') {
+        wynik = liczba_1 - liczba_2;
+    }
+    else if (operacja == '*') {
+        wynik = liczba_1 * liczba_2;
+    }
+    else if (operacja == '/') {
+        if (liczba_2 != 0) {
+            wynik = liczba_1 / liczba_2;
+        }
+        else{
+            cout << "Nie mozna dzielic przez 0." << endl;
+        }
+    }
+    else {
+        cout << "Podaj poprawny znak operacji (+, -, *, /)" << endl;
+    }
+
+    return wynik;
+}
 
 int main()
 {
@@ -18,6 +44,8 @@ int main()
     cin >> liczba_2;
     cout << "Podaj znak operacji: ";
     cin >> operacja;
+
+    wypiszDzialanie(liczba_1, liczba_2, operacja);
 
     return 0;
 }
