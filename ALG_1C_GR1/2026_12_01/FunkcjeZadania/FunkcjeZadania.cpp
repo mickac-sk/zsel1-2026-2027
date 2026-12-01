@@ -20,10 +20,26 @@ int wartBezw(int n) {
     return n;
 }
 
+/*
+* Napisz fukcję, która przyjmuje liczbe całkowitą n i zwraca jej silnię. (n! = 1 x 2 x 3 x ... x n)
+*/
+unsigned long long silnia(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    
+    unsigned long long wynik = 1;
+    for (int i = 1; i <= n; i++) {
+        wynik = wynik * i;
+    }
+    return wynik;
+}
+
 int main()
 {
     cout << "4 x 8 = " << iloczyn(4, 8) << endl;
     cout << "|-3| = " << wartBezw(-3) << endl;
+    silnia(6);
 
     return 0;
 }
