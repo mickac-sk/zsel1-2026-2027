@@ -1,11 +1,6 @@
 ﻿#include <iostream>
 using namespace std;
 
-// Funkcja wypisuje sformatowane działanie
-void wypiszDzialanie(int liczba_1, int liczba_2, char operacja) {
-    cout << liczba_1 << " " << operacja << " " << liczba_2 << " = " << endl;
-}
-
 // Funkcja do obliczania wyniku na podsatwei podanego znaku
 int obliczWynik(int liczba_1, int liczba_2, char operacja) {
     int wynik = 0;
@@ -22,7 +17,7 @@ int obliczWynik(int liczba_1, int liczba_2, char operacja) {
         if (liczba_2 != 0) {
             wynik = liczba_1 / liczba_2;
         }
-        else{
+        else {
             cout << "Nie mozna dzielic przez 0." << endl;
         }
     }
@@ -31,6 +26,11 @@ int obliczWynik(int liczba_1, int liczba_2, char operacja) {
     }
 
     return wynik;
+}
+
+// Funkcja wypisuje sformatowane działanie
+void wypiszDzialanie(int liczba_1, int liczba_2, char operacja) {
+    cout << liczba_1 << " " << operacja << " " << liczba_2 << " = " << obliczWynik(liczba_1, liczba_2, operacja) << endl;
 }
 
 int main()
