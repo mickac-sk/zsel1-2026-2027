@@ -27,7 +27,6 @@ unsigned long long silnia(int n) {
     if (n == 0) {
         return 1;
     }
-    
     unsigned long long wynik = 1;
     for (int i = 1; i <= n; i++) {
         wynik = wynik * i;
@@ -39,7 +38,7 @@ int main()
 {
     cout << "4 x 8 = " << iloczyn(4, 8) << endl;
     cout << "|-3| = " << wartBezw(-3) << endl;
-    silnia(6);
+    cout << "6! = " << silnia(6) << endl;
 
     return 0;
 }
