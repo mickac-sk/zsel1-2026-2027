@@ -15,5 +15,5 @@ function add_log(string $msg, bool $success = true) : string{
     }
     $log_line .= $msg;
 
-    return $log_line;
+    return $log_line."\n";
 }
