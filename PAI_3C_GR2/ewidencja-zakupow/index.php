@@ -1,21 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <title>Document</title>
 </head>
-<body>
-    <?php if(isset($_GET['error'])): ?>
-        <?php if($_GET['error'] == 'empty-document-number'): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                Numer dokumentu nie może byc pusty.
+<body class="mt-3">
+    <main class="container">
+        <?php if(isset($_GET['success'])): ?>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                Pomyślnie dodano nowy dokument numerze <?= $_GET['success'] ?>.
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         <?php endif; ?>
-    <?php endif; ?>
-    <main class="container">
+        <?php if(isset($_GET['error'])): ?>
+            <?php if($_GET['error'] == 'empty-document-number'): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Numer dokumentu nie może byc pusty.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <?php endif; ?>
+            <?php if($_GET['error'] == 'empty-dates'): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Daty nie mogą być puste.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <?php endif; ?>
+            <?php if($_GET['error'] == 'empty-counterparty'): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Kontrahent nie może być pusty.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <?php endif; ?>
+            <?php if($_GET['error'] == 'insert-error'): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Błąd podczas dodawania rekordu do bazy danych.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
         <form action="add-document.php" method="post">
             <div class="mb-3">
                 <label for="document_no" class="form-label">Numer dokumentu</label>
@@ -39,9 +63,15 @@
                     <input type="date" name="due_date" id="due_date" class="form-control">
                 </div>
             </div>
-            <div class="mb-3">
-                <label for="counterparty" class="form-label">Kontrahent</label>
-                <input type="text" name="counterparty" id="counterparty" class="form-control">
+            <div class="row mb-3">
+                <div class="col-8">
+                    <label for="counterparty" class="form-label">Kontrahent</label>
+                    <input type="text" name="counterparty" id="counterparty" class="form-control">
+                </div>
+                <div class="col-4">
+                    <label for="amount" class="form-label">Kwota</label>
+                    <input type="number" step="0.01" name="amount" id="amount" class="form-control">
+                </div>
             </div>
 
             <button type="submit" class="btn btn-primary">Dodaj dokument</button>

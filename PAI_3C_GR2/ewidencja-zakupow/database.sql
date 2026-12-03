@@ -13,3 +13,6 @@ CREATE TABLE dokumenty(
     -- Kontrahent
     counterparty VARCHAR(255) NOT NULL
 );
+
+ALTER TABLE dokumenty
+ADD amount DECIMAL(9,2) NOT NULL DEFAULT 0;
