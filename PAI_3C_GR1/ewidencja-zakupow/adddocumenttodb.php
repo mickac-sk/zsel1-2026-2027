@@ -24,7 +24,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add-document'])){
 
     $amount = $_POST['amount'] ?? 0;
 
-    $insert_sql_query = "INSERT INTO documents (document_number, document_info, issue_date, receive_date, due_date, counterparty, amount) VALUES ('$document_no', '$document_desc', '$issue_date', '$receive_date', '$due_date', '$counterparty', $amount)";
+    $insert_sql_query = "INSERT INTO documents (document_number, document_info, issue_date, receive_date, due_date, counterparty, amount) VALUES ('$document_no', '$document_desc', '$issue_date', '$recive_date', '$due_date', '$counterparty', $amount)";
 
     $conn = mysqli_connect(SERVER, DBUSER, DBPWD, DBNAME);
 
@@ -32,11 +32,14 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add-document'])){
         die("Błąd połączenia z bazą danych: ".mysqli_connect_error());
     }
 
-    
+    if(mysqli_query($conn, $insert_sql_query)){
+        header('location: index.php?success='.$document_no);
+        exit();
+    }else{
+        header('location: index.php?error=db-insert-error');
+        exit();
+    }
 }
 
-echo "TODO: przekierowanie na stronę główną"; 
-// Walidcja
-// Dodanie do DB
-
-// ZAMKNIĘCIE POŁĄCZENIA
+header('location: index.php');
+exit();
