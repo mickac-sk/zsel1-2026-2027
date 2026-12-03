@@ -1,6 +1,17 @@
 <?php
 require_once 'createdb.php';
 
+function show_error() : void{
+    if(isset($_GET['error'])){
+        if($_GET['error'] === 'no-document-number'){
+            echo "<p>Dokument musi mieć numer.</p>";
+        }
+        if($_GET['error'] === 'empty-date'){
+            echo "<p>Dokument musi mieć daty.</p>";
+        }
+    }
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -10,6 +21,7 @@ require_once 'createdb.php';
     <title>Ewidencja dokumentów</title>
 </head>
 <body>
+    <?php show_error(); ?>
     <form action="./adddocumenttodb.php" method="post">
         <div>
             <label for="document_no">Nr dokumentu</label>

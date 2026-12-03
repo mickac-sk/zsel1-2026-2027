@@ -1,5 +1,6 @@
 <?php
 if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add-document'])){
+    require_once 'dbconfig.php';
     // nr dokumentu
     $document_no = $_POST['document_no'] ?? "";
     if(empty($document_no)){
@@ -18,6 +19,8 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add-document'])){
         header('Location: index.php?error=empty-date');
         exit();
     }
+
+    $insert_sql_query = "INSERT INTO"
 }
 
 echo "TODO: przekierowanie na stronę główną"; 

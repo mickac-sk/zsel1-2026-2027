@@ -8,3 +8,15 @@
 [2026-12-02 11:30:27]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
 [2026-12-02 11:30:38]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
 [2026-12-02 11:30:39]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-02 12:03:20]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:09:49]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:09:58]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:16:19]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:16:36]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:16:45]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:30:53]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:30:53]	ERROR	Błąd poczas tworzenia tabeli o nazwie documents
+[2026-12-03 10:31:07]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:31:07]	ERROR	Błąd poczas tworzenia tabeli o nazwie documents
+[2026-12-03 10:33:31]	SUCCESS	Pomyślnie utworzono bazę danych o nazwie ewidencja
+[2026-12-03 10:33:32]	SUCCESS	Pomyślnie utworzono tabele o nazwie documents
