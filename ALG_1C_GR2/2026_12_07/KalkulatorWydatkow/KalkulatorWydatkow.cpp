@@ -8,9 +8,14 @@ void menu() {
     // 2. pokaż koszty
     // 3. porównaj z przychodem
     // 0. wyjdź
+    cout << "1. dodaj koszt" << endl;
+    cout << "2. pokaz koszty" << endl;
+    cout << "3. porownaj z przychodem" << endl;
+    cout << "0. wyjdz" << endl;
+
 }
 
 int main()
 {
-    cout << "Hello World!\n";
+    menu();
 }
