@@ -3,6 +3,7 @@
  * 2. Zahermetyzować klasę popez zmiane dostępu do pól i dodac do nich właściwości. Setter mianownika ma odrzucać wartość 0 - w takim wypadku ustawia mianownik na 1. (Poprawic również konstruktor).
  * 3. Dodać publiczną metodę Skroc() sprowadzającą ułamek do postaci nieskracalnej. Należy wykorzystać prywatną metodę pomocniczą Nwd(int a, int b) (algorytm Euklidesa). Ta metoda ma być niewidoczna z zewnątrz.
  * 4. Dodać publiczne metody Dodaj(Ulamek inny) i Pomnoz(Ulamek inny) zwracające nowy obiekt Ulamek będący wynikem działania (oryginały bez zmian). Wynik dodawania należy skrócić.
+ * 5. Dodać konstruktor kopiujący, statyczne pole zliczające liczbę utworzonych obiektów Ulamek. Odczyt pola poprzez statyczną publiczną właściwość.
  */
 
 class Ulamek
@@ -45,6 +46,13 @@ class Ulamek
     {
         Licznik = licznik;
         Mianownik = mianownik;
+    }
+
+    // Przykład konstruktora kopiującego
+    public Ulamek(Ulamek org)
+    {
+        Licznik = org.Licznik;
+        Mianownik = org.Mianownik;
     }
 
     public double Wartosc()
@@ -135,5 +143,16 @@ class Program
         wynik1.Pokaz();
         Ulamek wynik2 = u1.Pomnoz(u2);
         wynik1.Pokaz();
+
+        Ulamek kopia_u1 = u1; // u1 = 4/5
+        u1.Licznik = 14;
+
+        u1.Pokaz();
+        kopia_u1.Pokaz();
+
+        Ulamek kopia2_u1 = new Ulamek(u1); // u1 = 14/5
+        u1.Licznik = 74;
+        u1.Pokaz(); // 74/5
+        kopia2_u1.Pokaz(); // 14/5
     }
 }
