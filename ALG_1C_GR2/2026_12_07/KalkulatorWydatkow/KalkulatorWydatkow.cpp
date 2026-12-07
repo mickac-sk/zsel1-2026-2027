@@ -3,6 +3,18 @@
 #include <iostream>
 using namespace std;
 
+int wybierzOpcje() {
+    int wybor;
+    cout << "Wybor: ";
+    cin >> wybor;
+    if (wybor >= 0 && wybor <= 3) {
+        return wybor;
+    }
+    else {
+        return -1;
+    }
+}
+
 void menu() {
     // 1. dodaj koszt
     // 2. pokaż koszty
@@ -17,5 +29,13 @@ void menu() {
 
 int main()
 {
+    int wybor;
     menu();
+    wybor = wybierzOpcje();
+    if (wybor != -1) {
+        cout << "Tutaj bedzie jakas opcja";
+    }
+    else {
+        cout << "Bledna opcja";
+    }
 }
