@@ -1,6 +1,7 @@
 ﻿/* 1. Zdefiniować klasę Ulamek z publicznymi polami licznik i mianownik (typ int) oraz konstruktorem ustawiającym obie dane.
  * Dodać publiczną metodę Wartosc() zwracającą wartość ułamka jako double oraz publiczną metodę Pokaz() wypisującą go w postaci licznik/mianownik.
- * 2. Zahermetyzować klasę popez zmiane dostępu do pól i dodac do nich właściwości. Setter mianownika ma odrzucać wartość 0 - w takim wypadku ustawia mianownik na 1. (Poprawic również konstruktor)
+ * 2. Zahermetyzować klasę popez zmiane dostępu do pól i dodac do nich właściwości. Setter mianownika ma odrzucać wartość 0 - w takim wypadku ustawia mianownik na 1. (Poprawic również konstruktor).
+ * 3. Dodać publiczną metodę Skroc() sprowadzającą ułamek do postaci nieskracalnej. Należy wykorzystać prywatną metodę pomocniczą Nwd(int a, int b) (algorytm Euklidesa). Ta metoda ma być niewidoczna z zewnątrz.
  */
 
 class Ulamek
