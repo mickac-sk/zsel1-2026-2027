@@ -8,8 +8,11 @@
 
 class Ulamek
 {
+    private static int liczbaUlamkow = 0;
     private int licznik;
     private int mianownik;
+
+    public static int LicznikUlamkow { get { return liczbaUlamkow; } }
 
     public int Licznik
     {
@@ -46,14 +49,15 @@ class Ulamek
     {
         Licznik = licznik;
         Mianownik = mianownik;
+        liczbaUlamkow++;
     }
 
     // Przykład konstruktora kopiującego
-    public Ulamek(Ulamek org)
+    public Ulamek(Ulamek org) : this(org.Licznik, org.Mianownik)
     {
-        Licznik = org.Licznik;
-        Mianownik = org.Mianownik;
     }
+
+    public Ulamek(int licznik) : this(licznik, 1) { }
 
     public double Wartosc()
     {
@@ -119,6 +123,8 @@ class Program
         Ulamek u3 = new Ulamek(0, 52);
         Ulamek u4 = new Ulamek(521, 0);
 
+        Console.WriteLine("Ilość ułamków w programie: " + Ulamek.LicznikUlamkow);
+
         u1.Pokaz();
         Console.WriteLine(u1.Wartosc());
         Console.WriteLine();
@@ -154,5 +160,7 @@ class Program
         u1.Licznik = 74;
         u1.Pokaz(); // 74/5
         kopia2_u1.Pokaz(); // 14/5
+
+        Console.WriteLine("Ilość ułamków w programie: " + Ulamek.LicznikUlamkow);
     }
 }
