@@ -1,6 +1,7 @@
 ﻿// Program, który trzyma informacje o wydatkach i sumuje je. Program porównuje wydatki do wskazanego przychodu.
 
 #include <iostream>
+#include <cstdlib>
 using namespace std;
 
 int wybierzOpcje() {
@@ -42,7 +43,12 @@ int main()
         if (wybor != -1) {
             switch (wybor) {
                 case 1:
-                    cout << "Wybor 1" << endl;
+                    cout << "Dodawanie nowego kosztu:" << endl;
+                    cout << "Podaj koszt: ";
+                    double koszt;
+                    cin >> koszt;
+                    sumaKosztow = dodajKoszt(sumaKosztow, koszt);
+                    system("cls");
                     break;
                 case 2:
                     cout << "Wybor 2" << endl;
