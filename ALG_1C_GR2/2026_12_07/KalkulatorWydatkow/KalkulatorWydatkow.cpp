@@ -59,7 +59,13 @@ int main()
                     cout << "Podaj przychod: ";
                     double przychod;
                     cin >> przychod;
-                    cout << "Zysk: " << przychod - sumaKosztow << " zl" << endl;
+                    double wynik = przychod - sumaKosztow;
+                    if (wynik >= 0) {
+                        cout << "Zysk: " << wynik << " zl" << endl;
+                    }
+                    else {
+                        cout << "Strata: " << wynik * -1 << " zl" << endl;
+                    }
                     system("pause");
                     system("cls");
                     break;
