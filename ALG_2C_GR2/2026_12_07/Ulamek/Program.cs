@@ -5,13 +5,44 @@
 
 class Ulamek
 {
-    public int licznik;
-    public int mianownik;
+    private int licznik;
+    private int mianownik;
+
+    public int Licznik
+    {
+        get
+        {
+            return licznik;
+        }
+        set
+        {
+            licznik = value;
+        }
+    }
+
+    public int Mianownik
+    {
+        get
+        {
+            return mianownik;
+        }
+        set
+        {
+            if(value != 0)
+            {
+                mianownik = value;
+            }
+            else
+            {
+                mianownik = 1;
+            }
+        }
+    }
 
     public Ulamek(int licznik, int mianownik)
     {
-        this.licznik = licznik;
-        this.mianownik = mianownik;
+        Licznik = licznik;
+        Mianownik = mianownik;
     }
 
     public double Wartosc()
@@ -34,6 +65,15 @@ class Program
         Ulamek u3 = new Ulamek(0, 52);
         Ulamek u4 = new Ulamek(521, 0);
 
+        u1.Pokaz();
+        Console.WriteLine(u1.Wartosc());
+        Console.WriteLine();
+        u2.Pokaz();
+        Console.WriteLine(u2.Wartosc());
+        Console.WriteLine();
+        u3.Pokaz();
+        Console.WriteLine(u3.Wartosc());
+        Console.WriteLine();
         u4.Pokaz();
         Console.WriteLine(u4.Wartosc());
         Console.WriteLine();
