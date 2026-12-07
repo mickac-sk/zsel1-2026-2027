@@ -64,6 +64,15 @@ class Ulamek
         Mianownik /= d;
     }
 
+    public Ulamek Dodaj(Ulamek inny)
+    {
+        int l = Licznik * inny.Mianownik + inny.Licznik * Mianownik;
+        int m = Mianownik * inny.Mianownik;
+        Ulamek wynik = new Ulamek(l, m);
+        wynik.Skroc();
+        return wynik;
+    }
+
     private int Nwd(int a, int b)
     {
         a = Math.Abs(a);
