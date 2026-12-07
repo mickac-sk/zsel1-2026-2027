@@ -52,8 +52,7 @@ int main()
                     break;
                 case 2:
                     cout << "Suma kosztow: " << sumaKosztow << " zl" << endl;
-                    int a;
-                    cin >> a;
+                    cin.get();
                     system("cls");
                     break;
                 case 3:
