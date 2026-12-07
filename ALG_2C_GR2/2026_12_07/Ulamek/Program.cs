@@ -2,6 +2,7 @@
  * Dodać publiczną metodę Wartosc() zwracającą wartość ułamka jako double oraz publiczną metodę Pokaz() wypisującą go w postaci licznik/mianownik.
  * 2. Zahermetyzować klasę popez zmiane dostępu do pól i dodac do nich właściwości. Setter mianownika ma odrzucać wartość 0 - w takim wypadku ustawia mianownik na 1. (Poprawic również konstruktor).
  * 3. Dodać publiczną metodę Skroc() sprowadzającą ułamek do postaci nieskracalnej. Należy wykorzystać prywatną metodę pomocniczą Nwd(int a, int b) (algorytm Euklidesa). Ta metoda ma być niewidoczna z zewnątrz.
+ * 4. Dodać publiczne metody Dodaj(Ulamek inny) i Pomnoz(Ulamek inny) zwracające nowy obiekt Ulamek będący wynikem działania (oryginały bez zmian). Wynik dodawania należy skrócić.
  */
 
 class Ulamek
