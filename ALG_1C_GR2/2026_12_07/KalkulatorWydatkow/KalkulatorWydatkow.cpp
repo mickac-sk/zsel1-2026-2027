@@ -52,11 +52,16 @@ int main()
                     break;
                 case 2:
                     cout << "Suma kosztow: " << sumaKosztow << " zl" << endl;
-                    cin.get();
+                    system("pause");
                     system("cls");
                     break;
                 case 3:
-                    cout << "Wybor 3" << endl;
+                    cout << "Podaj przychod: ";
+                    double przychod;
+                    cin >> przychod;
+                    cout << "Zysk: " << przychod - sumaKosztow << " zl" << endl;
+                    system("pause");
+                    system("cls");
                     break;
             }
         }
