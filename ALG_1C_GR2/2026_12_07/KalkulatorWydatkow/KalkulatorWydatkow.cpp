@@ -51,7 +51,10 @@ int main()
                     system("cls");
                     break;
                 case 2:
-                    cout << "Wybor 2" << endl;
+                    cout << "Suma kosztow: " << sumaKosztow << " zl" << endl;
+                    int a;
+                    cin >> a;
+                    system("cls");
                     break;
                 case 3:
                     cout << "Wybor 3" << endl;
