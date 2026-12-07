@@ -55,6 +55,31 @@ class Ulamek
     {
         Console.WriteLine($"{licznik}/{mianownik}");
     }
+
+    public void Skroc()
+    {
+        int d = Nwd(Licznik, Mianownik);
+        Licznik /= d;
+        Mianownik /= d;
+    }
+
+    private int Nwd(int a, int b)
+    {
+        a = Math.Abs(a);
+        b = Math.Abs(b);
+
+        while(b != 0)
+        {
+            int tmp = b;
+            b = a % b;
+            a = tmp;
+        }
+        if(a == 0)
+        {
+            return 1;
+        }
+        return a;
+    }
 }
 
 class Program
@@ -78,6 +103,14 @@ class Program
         u4.Pokaz();
         Console.WriteLine(u4.Wartosc());
         Console.WriteLine();
+
+        Ulamek u5 = new Ulamek(100, 50);
+        u5.Pokaz();
+        Console.WriteLine(u5.Wartosc());
+        u5.Skroc();
+        u5.Pokaz();
+        Console.WriteLine(u5.Wartosc());
+
 
     }
 }
