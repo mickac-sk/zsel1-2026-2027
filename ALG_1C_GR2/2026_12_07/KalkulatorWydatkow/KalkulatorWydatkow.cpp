@@ -33,6 +33,21 @@ double dodajKoszt(double obecnaSuma, double nowyKoszt) {
     return nowaSuma;
 }
 
+void pokazZysk(double sumaKosztow) {
+    cout << "Podaj przychod: ";
+    double przychod;
+    std::cin >> przychod;
+    double wynik = przychod - sumaKosztow;
+    if (wynik >= 0) {
+        cout << "Zysk: " << wynik << " zl" << endl;
+    }
+    else {
+        cout << "Strata: " << wynik * -1 << " zl" << endl;
+    }
+    system("pause");
+    system("cls");
+}
+
 int main()
 {
     int wybor;
@@ -56,18 +71,7 @@ int main()
                     system("cls");
                     break;
                 case 3:
-                    cout << "Podaj przychod: ";
-                    double przychod;
-                    cin >> przychod;
-                    double wynik = przychod - sumaKosztow;
-                    if (wynik >= 0) {
-                        cout << "Zysk: " << wynik << " zl" << endl;
-                    }
-                    else {
-                        cout << "Strata: " << wynik * -1 << " zl" << endl;
-                    }
-                    system("pause");
-                    system("cls");
+                    pokazZysk(sumaKosztow);
                     break;
             }
         }
