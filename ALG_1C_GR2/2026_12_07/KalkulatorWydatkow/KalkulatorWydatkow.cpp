@@ -30,12 +30,24 @@ void menu() {
 int main()
 {
     int wybor;
-    menu();
-    wybor = wybierzOpcje();
-    if (wybor != -1) {
-        cout << "Tutaj bedzie jakas opcja";
-    }
-    else {
-        cout << "Bledna opcja";
-    }
+    do {
+        menu();
+        wybor = wybierzOpcje();
+        if (wybor != -1) {
+            switch (wybor) {
+                case 1:
+                    cout << "Wybor 1" << endl;
+                    break;
+                case 2:
+                    cout << "Wybor 2" << endl;
+                    break;
+                case 3:
+                    cout << "Wybor 3" << endl;
+                    break;
+            }
+        }
+        else {
+            cout << "Bledna opcja" << endl;
+        }
+    } while (wybor != 0);
 }
