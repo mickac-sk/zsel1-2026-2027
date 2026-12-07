@@ -27,9 +27,15 @@ void menu() {
 
 }
 
+double dodajKoszt(double obecnaSuma, double nowyKoszt) {
+    double nowaSuma = obecnaSuma + nowyKoszt;
+    return nowaSuma;
+}
+
 int main()
 {
     int wybor;
+    double sumaKosztow = 0;
     do {
         menu();
         wybor = wybierzOpcje();
