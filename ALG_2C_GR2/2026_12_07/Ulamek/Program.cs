@@ -73,6 +73,16 @@ class Ulamek
         return wynik;
     }
 
+    public Ulamek Pomnoz(Ulamek inny)
+    {
+        int l = Licznik * inny.Licznik;
+        int m = Mianownik * inny.Mianownik;
+
+        Ulamek wynik = new Ulamek(l, m);
+        wynik.Skroc();
+        return wynik;
+    }
+
     private int Nwd(int a, int b)
     {
         a = Math.Abs(a);
@@ -121,6 +131,9 @@ class Program
         u5.Pokaz();
         Console.WriteLine(u5.Wartosc());
 
-
+        Ulamek wynik1 = u1.Dodaj(u2);
+        wynik1.Pokaz();
+        Ulamek wynik2 = u1.Pomnoz(u2);
+        wynik1.Pokaz();
     }
 }
