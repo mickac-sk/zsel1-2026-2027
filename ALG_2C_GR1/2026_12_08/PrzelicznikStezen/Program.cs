@@ -1,0 +1,2 @@
+﻿/* Zdefiniować klasę Roztwor z dwoma publicznymi polami: masaSubstancji, masaRoztworu (double - oba). Dodać metodę Procetowe() zwracającą stężenie procentowe. W Main utworzyć roztwór 20g substancji i 180 g rozp. oraz wypisać jego stężenie.
+ */
