@@ -4,8 +4,11 @@
 
 class Roztwor
 {
-    public double masaSubstancji;
-    public double masaRoztworu;
+    private double masaSubstancji;
+    private double masaRoztworu;
+
+    public double MasaSubstancji { get { return masaSubstancji; } }
+    public double MasaRoztworu { get { return masaRoztworu; } }
 
     public double Procentowe 
     { 
@@ -13,5 +16,11 @@ class Roztwor
         {
             return (masaSubstancji / masaRoztworu) * 100;
         } 
+    }
+
+    public Roztwor(double masaSubstancji, double masaRoztworu)
+    {
+        this.masaSubstancji = masaSubstancji;
+        this.masaRoztworu = masaRoztworu;
     }
 }
