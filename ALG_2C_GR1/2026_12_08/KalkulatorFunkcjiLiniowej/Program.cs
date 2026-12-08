@@ -11,8 +11,10 @@
  */
 class FunkcjaLiniowa
 {
+    private static int liczba = 0;
     private double a;
     private double b;
+    public static int LiczbaFunkcji {  get { return liczba; } }
     public double A
     {
         get
@@ -47,7 +49,12 @@ class FunkcjaLiniowa
     {
         this.a = a;
         this.b = b;
+        liczba++;
     }
+
+    public FunkcjaLiniowa(double b) : this(0, b) { }
+
+    public FunkcjaLiniowa(FunkcjaLiniowa inna) : this(inna.a, inna.b) { }
 
     public double Wartosc(double x)
     {
@@ -108,5 +115,11 @@ class Program
         {
             Console.WriteLine("Proste równoległe - brak przecięcia");
         }
+
+        FunkcjaLiniowa kopia_f1 = new FunkcjaLiniowa(f1);
+        FunkcjaLiniowa fstala = new FunkcjaLiniowa(6);
+
+        Console.WriteLine($"Czy stała funkcja ma miejsca zerowe?: {fstala.MaMiejsceZerowe()}");
+        Console.WriteLine($"Ile funkcji w programie?: {FunkcjaLiniowa.LiczbaFunkcji}");
     }
 }
