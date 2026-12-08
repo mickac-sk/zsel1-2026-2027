@@ -22,5 +22,20 @@ int main()
     int liczba;
     cout << "Podaj liczbe do analizy: ";
     cin >> liczba;
+
+    // Dane liczby: 2
+    cout << "Dane liczby: " << liczba << endl;
+    // Parzysta: tak
+    if (CzyParzysta(liczba)) {
+        // kiedy prawda
+        cout << "Parzysta: tak" << endl;
+    }
+    else {
+        // kidy fałsz
+        cout << "Parzysta: nie" << endl;
+    }
+    // Pierwsza: tak
+    // Suma cyfr: 2
+
     return 0;
 }
