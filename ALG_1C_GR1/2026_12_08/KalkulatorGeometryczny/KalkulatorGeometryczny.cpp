@@ -13,4 +13,15 @@ int main()
     int opcja;
     cout << "Wybierz: ";
     cin >> opcja;
+
+    switch (opcja) {
+    case 1:
+        cout << "Podaj dlugosc boku a: ";
+        double a, b;
+        cin >> a;
+        cout << "Podaj dlugosc boku b: ";
+        cin >> b;
+        cout << "Pole = " << poleProstokata(a, b) << endl;
+        break;
+    }
 }
