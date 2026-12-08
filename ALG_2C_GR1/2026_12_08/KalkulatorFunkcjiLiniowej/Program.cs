@@ -4,7 +4,7 @@
  * 4. Dodać dwie publiczne właściwości tylko do odczytu CzyRosnaca, CzyMalejaca - typ bool, zwracające wynik na podstawie znaku współczynnika a.
  * 5. Dodać dwie publiczne metody pozwalające znaleźć punkt przecięcia z inną prostą: bool Przecinajaca(FunkcjaLiniowa inna) - proste przecinają się, gdy nie są równoległe) oraz double XPrzeciecia(FunkcjaLiniowa inna). Współrzędną y należy obliczyć, podstawiając wynik do metody Wartosc. Działanie pokazać w metodzie Main dla f(x) = 2x + 1 i g(x) = -x+4.
  * 6. Dodać:
- *      a) przeciążaony publiczny konstruktor 
+ *      a) przeciążony publiczny konstruktor 
  *      FunkcjaLiniowa(double b) tworzący funkcję stałą (a = 0) przez łańcuch.
  *      b) publiczny konstruktor kopiujący
  *      c) prywante statyczne pole zliczające liczbę utworzonych funkcji, odczytywane przez publiczną statyczna właściwość.
