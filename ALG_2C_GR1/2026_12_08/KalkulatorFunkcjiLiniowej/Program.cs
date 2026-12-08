@@ -21,6 +21,21 @@ class FunkcjaLiniowa
             return b;
         }
     }
+    public bool CzyRosnaca
+    {
+        get
+        {
+            return a > 0;
+        }
+    }
+
+    public bool CzyMalejaca
+    {
+        get
+        {
+            return a < 0;
+        }
+    }
 
     public FunkcjaLiniowa(double a, double b)
     {
