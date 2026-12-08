@@ -1,6 +1,7 @@
 ﻿/* 1. Zdefiniować klasę FunkcjaLiniowa z dwoma publicznymi polami a i b (typ double) oraz publiczną metodę Wartosc(double x) zwracajaca ax + . W metodzie Main() utworzyć funkcję f(x) = 2x + 1 wypisać f(3).
  * 2. Zahermetyzować klasę: zmienić pola a i b na prywatne. Dodać publiczny konstruktor (double a, double b), oraz dwie publiczne właściwości tylko do odczytu A i B. Publiczna metoda Wartosc pozostaje bez zmian.
  * 3. Dodać publiczną metodę MiejsceZerowe() - zwracającą x0 = -b/a oraz publiczną metodę bool MaMiejsceZerowe() sprawdzającą, czy a != 0. W metodzie Main wywołać MiejsceZerowe() tylko wtedy, gdy MaMiejsceZerowe() zwróci true.
+ * 4. Dodać dwie publiczne właściwości tylko do odczytu CzyRosnaca, CzyMalejaca - typ bool, zwracające wynik na podstawie znaku współczynnika a.
  */
 class FunkcjaLiniowa
 {
