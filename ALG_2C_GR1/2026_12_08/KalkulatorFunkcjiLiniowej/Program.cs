@@ -32,6 +32,21 @@ class FunkcjaLiniowa
         double wynik = a * x + b;
         return wynik;
     }
+
+    public bool MaMiejsceZerowe()
+    {
+        if(a != 0)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public double MiejsceZerowe()
+    {
+        double mzero = -b / a;
+        return mzero;
+    }
 }
 class Program
 {
@@ -39,5 +54,16 @@ class Program
     {
         FunkcjaLiniowa f1 = new FunkcjaLiniowa(2, 1);
         Console.WriteLine($"f(3) = {f1.Wartosc(3)}");
+
+        FunkcjaLiniowa f2 = new FunkcjaLiniowa(6, 12);
+
+        if (f2.MaMiejsceZerowe())
+        {
+            Console.WriteLine($"x0 = {f2.MiejsceZerowe()}");
+        }
+        else
+        {
+            Console.WriteLine($"Funkcja stała - brak miejsca zerowego");
+        }
     }
 }
