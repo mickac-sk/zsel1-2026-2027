@@ -64,6 +64,14 @@ class FunkcjaLiniowa
         double mzero = -b / a;
         return mzero;
     }
+    public bool Przecinajaca(FunkcjaLiniowa inna)
+    {
+        return a != inna.a;
+    }
+    public double XPrzeciecia(FunkcjaLiniowa inna)
+    {
+        return (inna.b - b) / (a - inna.a);
+    }
 }
 class Program
 {
@@ -81,6 +89,19 @@ class Program
         else
         {
             Console.WriteLine($"Funkcja stała - brak miejsca zerowego");
+        }
+
+        FunkcjaLiniowa g1 = new FunkcjaLiniowa(-1, 4);
+        if (f1.Przecinajaca(g1))
+        {
+            double x = f1.XPrzeciecia(g1);
+            double y = f1.Wartosc(x);
+
+            Console.WriteLine($"Punkt przecięcia ({x}, {y})");
+        }
+        else
+        {
+            Console.WriteLine("Proste równoległe - brak przecięcia");
         }
     }
 }
