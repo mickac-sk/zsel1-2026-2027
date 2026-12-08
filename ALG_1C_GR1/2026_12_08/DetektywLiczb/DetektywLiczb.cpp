@@ -6,6 +6,17 @@
 */
 #include <iostream>
 using namespace std;
+
+bool CzyParzysta(int liczbaDoSprawdzenia) {
+    int reszta = liczbaDoSprawdzenia % 2;
+    if (reszta == 0) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
 int main()
 {
     int liczba;
