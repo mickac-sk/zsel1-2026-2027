@@ -17,6 +17,34 @@ bool CzyParzysta(int liczbaDoSprawdzenia) {
     }
 }
 
+bool CzyPierwsza(int liczbaDoSprawdzenia) {
+    if (liczbaDoSprawdzenia <= 1) {
+        return false;
+    }
+    if (liczbaDoSprawdzenia == 2) {
+        return true;
+    }
+    if (liczbaDoSprawdzenia % 2 == 0) {
+        return false;
+    }
+    int iloscDzielnikow = 1;
+    for (int i = 3; i <= liczbaDoSprawdzenia; i = i + 2) {
+        if (liczbaDoSprawdzenia % i == 0) {
+            iloscDzielnikow = iloscDzielnikow + 1;
+        }
+        if (iloscDzielnikow > 2) {
+            return false;
+        }
+    }
+
+    if (iloscDzielnikow == 2) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
 int main()
 {
     int liczba;
@@ -36,6 +64,8 @@ int main()
     }
     // Pierwsza: tak
     // Suma cyfr: 2
+
+    cout << "suma: " << SumaCyfr(254);
 
     return 0;
 }
