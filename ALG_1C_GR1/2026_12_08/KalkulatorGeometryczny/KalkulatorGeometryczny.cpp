@@ -6,6 +6,16 @@ double poleProstokata(double bok_a, double bok_b) {
     return pole;
 }
 
+void obliczPoleProstokata() {
+    double a, b;
+    cout << "Podaj dlugosc boku a: ";
+    cin >> a;
+    cout << "Podaj dlugosc boku b: ";
+    cin >> b;
+    double wynik = poleProstokata(a, b);
+    cout << "Pole prostokata = " << wynik << endl;
+}
+
 int main()
 {
     cout << "Kalkulator geometryczny" << endl;
@@ -16,12 +26,7 @@ int main()
 
     switch (opcja) {
     case 1:
-        cout << "Podaj dlugosc boku a: ";
-        double a, b;
-        cin >> a;
-        cout << "Podaj dlugosc boku b: ";
-        cin >> b;
-        cout << "Pole = " << poleProstokata(a, b) << endl;
+        obliczPoleProstokata();
         break;
     }
 }
