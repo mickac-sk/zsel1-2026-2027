@@ -16,6 +16,13 @@ void obliczPoleProstokata() {
     cout << "Pole prostokata = " << wynik << endl;
 }
 
+void obliczPoleKwadratu() {
+    double a;
+    cout << "Podaj dlugosc boku: ";
+    cin >> a;
+    cout << "Pole kwadratu = " << poleProstokata(a, a) << endl;
+}
+
 int main()
 {
     cout << "Kalkulator geometryczny" << endl;
