@@ -27,6 +27,7 @@ int main()
 {
     cout << "Kalkulator geometryczny" << endl;
     cout << "1. Oblicz pole porostokata." << endl;
+    cout << "2. Oblicz pole kwadratu." << endl;
     int opcja;
     cout << "Wybierz: ";
     cin >> opcja;
@@ -34,6 +35,9 @@ int main()
     switch (opcja) {
     case 1:
         obliczPoleProstokata();
+        break;
+    case 2:
+        obliczPoleKwadratu();
         break;
     }
 }
