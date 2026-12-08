@@ -3,8 +3,28 @@
  */
 class FunkcjaLiniowa
 {
-    public double a;
-    public double b;
+    private double a;
+    private double b;
+    public double A
+    {
+        get
+        {
+            return a;
+        }
+    }
+    public double B
+    {
+        get
+        {
+            return b;
+        }
+    }
+
+    public FunkcjaLiniowa(double a, double b)
+    {
+        this.a = a;
+        this.b = b;
+    }
 
     public double Wartosc(double x)
     {
@@ -16,9 +36,7 @@ class Program
 {
     static void Main()
     {
-        FunkcjaLiniowa f1 = new FunkcjaLiniowa();
-        f1.a = 2; // f(x) = 2x + 1
-        f1.b = 1;
+        FunkcjaLiniowa f1 = new FunkcjaLiniowa(2, 1);
         Console.WriteLine($"f(3) = {f1.Wartosc(3)}");
     }
 }
