@@ -58,4 +58,5 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         exit();
     }
 }
-echo "TODO: przekierowywanie do index.php", "<br>";
+header("location: index.php");
+exit();

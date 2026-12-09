@@ -76,6 +76,46 @@
 
             <button type="submit" class="btn btn-primary">Dodaj dokument</button>
         </form>
+
+        <?php
+            require_once 'config.php';
+            $conn = mysqli_connect(SERVER, DBUSER, DBPWD, DBNAME);
+            if(!$conn){
+                die("Błąd połączenia z bazą danych: ".mysqli_connect_error());
+            }
+            $select_sql = "SELECT * FROM dokumenty";
+            $rezultat = mysqli_query($conn, $select_sql);
+        ?>
+        <?php if(mysqli_num_rows($rezultat) > 0): ?>
+        <table class="table">
+            <thead>
+                <th>Numer dokumentu</th>
+                <th>Opis dokumentu</th>
+                <th>Data wystawienia</th>
+                <th>Data otrzymania</th>
+                <th>Termin płatności</th>
+                <th>Kontrahent</th>
+                <th>Kwota</th>
+                <th></th>
+            </thead>
+            <tbody>
+                <?php while($wiersz = mysqli_fetch_assoc($rezultat)): ?>
+                    <tr>
+                        <td><?= $wiersz['document_number'] ?></td>
+                        <td><?= $wiersz['info'] ?></td>
+                        <td><?= $wiersz['issue_date'] ?></td>
+                        <td><?= $wiersz['receive_date'] ?></td>
+                        <td><?= $wiersz['due_date'] ?></td>
+                        <td><?= $wiersz['counterparty'] ?></td>
+                        <td><?= $wiersz['amount'] ?></td>
+                        <td>
+                            <a href="usun-dokument.php?id=<?= $wiersz['id'] ?>">Usuń</a>
+                        </td>
+                    </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+        <?php endif; ?>
     </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>

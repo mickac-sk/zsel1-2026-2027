@@ -1,2 +1,8 @@
 [2026-12-03 13:25:00]	SUCCESS	Poprawnie nawiązano połączenie z bazą danych.
 [2026-12-03 13:25:00]	SUCCESS	Poprawnie wykonano zapytanie: INSERT INTO dokumenty (document_number, info, issue_date, receive_date, due_date, counterparty, amount) VALUES ('1/2026', 'dsf', '2026-12-03', '2026-12-03', '2026-12-15', 'TEST s. c.', 1200)
+[2026-12-09 11:56:13]	SUCCESS	Poprawnie nawiązano połączenie z bazą danych.
+[2026-12-09 11:56:13]	SUCCESS	Poprawnie wykonano zapytanie: INSERT INTO dokumenty (document_number, info, issue_date, receive_date, due_date, counterparty, amount) VALUES ('1/2026', 'czxczx', '2026-12-09', '2026-12-08', '2026-12-10', 'TEST s. c.', 234)
+[2026-12-09 13:02:56]	SUCCESS	Poprawnie nawiązano połączenie z bazą danych.
+[2026-12-09 13:02:56]	SUCCESS	Poprawnie wykonano zapytanie: INSERT INTO dokumenty (document_number, info, issue_date, receive_date, due_date, counterparty, amount) VALUES ('1/2026', 'jdhfdjf', '2026-12-09', '2026-12-16', '2026-12-23', 'TEST s. c.', 99.09)
+[2026-12-09 13:08:15]	SUCCESS	Poprawnie nawiązano połączenie z bazą danych.
+[2026-12-09 13:08:15]	SUCCESS	Poprawnie wykonano zapytanie: INSERT INTO dokumenty (document_number, info, issue_date, receive_date, due_date, counterparty, amount) VALUES ('1/2026', 'sadasd', '2026-12-09', '2026-12-09', '2026-12-16', 'TEST s. c.', 850)
