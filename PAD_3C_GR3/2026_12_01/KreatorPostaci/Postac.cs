@@ -19,12 +19,38 @@
     {
         public override int ObliczHP()
         {
-            throw new NotImplementedException();
+            return 100 + Sila * 10;
         }
 
         public override int ObliczMoc()
         {
-            throw new NotImplementedException();
+            return 10 + Magia * 10; 
+        }
+    }
+
+    public class Mag : Postac
+    {
+        public override int ObliczHP()
+        {
+            return 10 + Sila * 10;
+        }
+
+        public override int ObliczMoc()
+        {
+            return 100 + Magia * 10;
+        }
+    }
+
+    public class Lotrzyk : Postac
+    {
+        public override int ObliczHP()
+        {
+            return 50 + Sila * 8;
+        }
+
+        public override int ObliczMoc()
+        {
+            return 40 + Magia * 4;
         }
     }
 }

@@ -125,6 +125,7 @@
             tbMagia.Size = new Size(217, 45);
             tbMagia.TabIndex = 8;
             tbMagia.TickStyle = TickStyle.None;
+            tbMagia.ValueChanged += tbMagia_ValueChanged;
             // 
             // lblPozostaloPunktow
             // 
