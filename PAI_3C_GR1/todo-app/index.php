@@ -27,6 +27,42 @@
             // exit();
         }
     }
+
+    if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['zmien-status'])){
+        $id = $_GET['zmien-status'] ?? "";
+        // czy id nie jest puste
+        if(empty($id)){
+            header('Location: index.php?error=brak-zadania');
+            exit();
+        }
+        // sprawdzamy, czy id jest liczbą is_numeric() => is_int()
+        if(!is_numeric($id) || !is_int(intval($id))){
+            header('Location: index.php?error=blad-id');
+            exit();
+        }
+        // czy, jest takie id w bazie
+        require_once 'dbconfig.php';
+        $sql = "SELECT * FROM zadania WHERE id=$id LIMIT 1";
+
+        $rezultat = mysqli_query($conn, $sql);
+        if(mysqli_num_rows($rezultat) != 1){
+            header('Location: index.php?error=brak-zadania');
+            exit();
+        }
+
+        // jeżeli istnieje to zmieniamy status
+        $zmienStatus_sql = "UPDATE zadania SET wykonane = !wykonane WHERE id=$id";
+
+        if(mysqli_query($conn, $zmienStatus_sql)){
+            mysqli_close($conn);
+            header('Location: index.php?success=zmieniono-status');
+            exit();
+        }else{
+            mysqli_close($conn);
+            header('Location: index.php?error=blad-zapytania');
+            exit();
+        }
+    }
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -86,7 +122,8 @@
                         }else{
                             echo "<td>NIE</td>";
                         }
-                        echo "<td><a href='index.php?zmien-status='".$wiersz['id'].">Zmień status</a></td>";
+                        echo "<td><a href='index.php?zmien-status=".$wiersz['id']."'>Zmień status</a></td>";
+                        echo "<td><a href='edytuj.php?id=".$wiersz['id']."'>Edytuj</a></td>";
                         echo "</tr>";
                     }
                     echo "</tbody>";
