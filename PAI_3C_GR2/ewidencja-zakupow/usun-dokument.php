@@ -3,11 +3,11 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
     $id = $_GET['id'] ?? "";
 
     if(empty($id)){
-        echo "ID nie może być puste.";
+        header('Location: index.php?error=empty-document-number');
         exit();
     }
     if(!is_numeric($id)){
-        echo "ID musi być liczbą.";
+        header('Location: index.php?error=empty-document-number');
         exit();
     }
 
@@ -20,4 +20,12 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
     }
 
     $select_sql = "SELECT * FROM dokumenty WHERE id=$id LIMIT 1";
+
+    $rezultat = mysqli_query($conn, $select_sql);
+
+    if(mysqli_num_rows($rezultat) != 1){
+        mysqli_close($conn);
+        header('Location: index.php?error=empty-document-number');
+        exit();
+    }
 }
