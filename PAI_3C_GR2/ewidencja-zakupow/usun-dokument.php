@@ -1,4 +1,34 @@
 <?php
+if($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $id = $_GET['id'] ?? "";
+    $zgoda = $_POST['usunBtn'] ?? "";
+
+    if($zgoda === 'ANULUJ' || empty($zgoda)){
+        header('Location: index.php');
+        exit();
+    }else{
+        require_once 'config.php';
+
+        $conn = mysqli_connect(SERVER, DBUSER, DBPWD, DBNAME);
+
+        if(!$conn){
+            die("Błąd połącznia z bazą danych: ".mysqli_connect_error());
+        }
+
+        $usun_sql = "DELETE FROM dokumenty WHERE id=$id";
+
+        if(mysqli_query($conn, $usun_sql)){
+            mysqli_close($conn);
+            header('Location: index.php?success=usunieto');
+            exit();
+        }
+        else{
+            mysqli_close($conn);
+            header('Location: index.php?error=blad-zapytania');
+            exit();
+        }
+    }
+}
 if($_SERVER['REQUEST_METHOD'] === 'GET'){
     $id = $_GET['id'] ?? "";
 
@@ -47,9 +77,10 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
     <p>Opis dokumentu: <?= $dokument['info'] ?></p>
     <h4>Kwota dokumentu: <?= $dokument['amount'] ?> zł</h4>
 
-    <form action="usun-dokument.php" method="POST">
+    <form action="usun-dokument.php?id=<?= $dokument['id'] ?>" method="POST">
         <div class="form-group mt-3">
             <button type="submit" name="usunBtn" value="TAK" class="btn btn-primary">Usuń dokument</button>
+            <button type="submit" name="usunBtn" value="ANULUJ" class="btn btn-secondary">Anuluj</button>
         </div>
     </form>
 </main>
